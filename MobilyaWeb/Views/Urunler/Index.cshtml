@@ -3,27 +3,30 @@
     ViewData["Title"] = "Ürünler";
 }
 
-<form class="product-search" role="search" method="get" hidden>
+<form asp-controller="Urunler" asp-action="Index" class="product-search" role="search" method="get">
     <label for="product-search" class="visually-hidden">Ürün ara</label>
     <div class="input-group">
-        <input type="search" id="product-search" class="form-control" placeholder="Ürün adına göre ara"
-               autocomplete="off" aria-controls="products-grid" />
+        <input type="search" id="product-search" name="arama" class="form-control" placeholder="Ürün adına göre ara"
+               value="@(ViewData["Arama"])" autocomplete="off" aria-controls="products-grid" />
         <button type="submit" class="btn btn-primary">Ara</button>
     </div>
 </form>
 
 <div class="products-grid" id="products-grid">
-    <article class="product-card">
-        <div class="product-image-frame">
-            <img class="product-image" src="@Url.Content("~/img/ham-mdf.png")" alt="Ham mdf ürün resmi" onerror="this.hidden = true; this.nextElementSibling.hidden = false;" />
-            <div class="product-image-placeholder" hidden>resim wwwroot/img/ konumunda bulunamadı.</div>
-        </div>
-        <div class="product-details">
-            <h2>Ham mdf</h2>
-            <p class="product-description">2.10x2.80 m Ham Mdf</p>
-            <p class="product-price">800 TL</p>
-        </div>
-    </article>
+    @if (ViewData["HamMdfGorunsun"] is true)
+    {
+        <article class="product-card">
+            <div class="product-image-frame">
+                <img class="product-image" src="@Url.Content("~/img/ham-mdf.png")" alt="Ham mdf ürün resmi" onerror="this.hidden = true; this.nextElementSibling.hidden = false;" />
+                <div class="product-image-placeholder" hidden>resim wwwroot/img/ konumunda bulunamadı.</div>
+            </div>
+            <div class="product-details">
+                <h2>Ham mdf</h2>
+                <p class="product-description">2.10x2.80 m Ham Mdf</p>
+                <p class="product-price">800 TL</p>
+            </div>
+        </article>
+    }
 
     @foreach (var urun in Model)
     {
@@ -104,4 +107,7 @@
     }
 </div>
 
-<p id="product-search-empty" class="mb-0" role="status"></p>
+@if (ViewData["AramaSonucYok"] is true)
+{
+    <p id="product-search-empty" class="mb-0" role="status">Aramanıza uygun ürün bulunamadı.</p>
+}

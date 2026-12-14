@@ -17,32 +17,3 @@ logoThemeToggle?.addEventListener("click", () => {
     setDarkMode(enabled);
     localStorage.setItem("mobilya-dark-mode", String(enabled));
 });
-
-const productSearch = document.getElementById("product-search");
-
-if (productSearch) {
-    const searchForm = productSearch.form;
-    const productsGrid = document.getElementById("products-grid");
-    const cards = productsGrid.querySelectorAll(".product-card");
-    const emptyMessage = document.getElementById("product-search-empty");
-
-    searchForm.addEventListener("submit", event => {
-        event.preventDefault();
-        const query = productSearch.value.toLocaleLowerCase("tr");
-        let hasMatches = false;
-
-        for (const card of cards) {
-            const name = card.querySelector("h2").textContent.toLocaleLowerCase("tr");
-            const matches = name.includes(query);
-            card.hidden = !matches;
-            hasMatches ||= matches;
-        }
-
-        const message = query && !hasMatches ? "Aramanıza uygun ürün bulunamadı." : "";
-        if (emptyMessage.textContent !== message) {
-            emptyMessage.textContent = message;
-        }
-    });
-
-    searchForm.hidden = false;
-}
