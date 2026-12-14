@@ -1,0 +1,28 @@
+﻿@model MobilyaWeb.Models.Urunler
+
+<h2>Ürün Ekle</h2>
+
+<form method="post">
+
+    <label>Ürün Adı</label>
+    <input asp-for="Ad" class="form-control" required />
+
+    <label>Açıklama</label>
+    <input asp-for="Aciklama" class="form-control" />
+
+    <label>Resim Adı</label>
+    <input asp-for="ResimAdi" class="form-control" />
+
+    <label>Fiyat</label>
+    <input asp-for="Fiyat" class="form-control" required />
+
+    <label>Stok</label>
+    <input asp-for="Stok" class="form-control" required />
+
+    <br />
+
+    <button type="submit" class="btn btn-success">
+        Ekle
+    </button>
+
+</form>

@@ -1,0 +1,107 @@
+﻿
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<form class="product-search" role="search" method="get" hidden>
+    <label for="product-search" class="visually-hidden">Ürün ara</label>
+    <div class="input-group">
+        <input type="search" id="product-search" class="form-control" placeholder="Ürün adına göre ara"
+               autocomplete="off" aria-controls="products-grid" />
+        <button type="submit" class="btn btn-primary">Ara</button>
+    </div>
+</form>
+
+<div class="products-grid" id="products-grid">
+    <article class="product-card">
+        <div class="product-image-frame">
+            <img class="product-image" src="@Url.Content("~/img/ham-mdf.png")" alt="Ham mdf ürün resmi" onerror="this.hidden = true; this.nextElementSibling.hidden = false;" />
+            <div class="product-image-placeholder" hidden>resim wwwroot/img/ konumunda bulunamadı.</div>
+        </div>
+        <div class="product-details">
+            <h2>Ham mdf</h2>
+            <p class="product-description">2.10x2.80 m Ham Mdf</p>
+            <p class="product-price">800 TL</p>
+        </div>
+    </article>
+
+    @foreach (var urun in Model)
+    {
+        <article class="product-card">
+            <div class="product-image-frame">
+                @if (!string.IsNullOrWhiteSpace(urun.ResimAdi))
+                {
+                    var resimDosyaAdi = urun.ResimAdi.Trim();
+                    if (string.IsNullOrEmpty(System.IO.Path.GetExtension(resimDosyaAdi)))
+                    {
+                        resimDosyaAdi += ".png";
+                    }
+                    var resimYolu = Url.Content($"~/img/{resimDosyaAdi}");
+                    <img class="product-image" src="@resimYolu" alt="@urun.Ad" onerror="this.hidden = true; this.nextElementSibling.hidden = false;" />
+                    <div class="product-image-placeholder" hidden>Resim bulunamadı: wwwroot/img/@resimDosyaAdi</div>
+                }
+                else
+                {
+                    <div class="product-image-placeholder">Bu ürün için veritabanına resim adı girilmemiş.</div>
+                }
+            </div>
+
+            <div class="product-details">
+                <h2>@urun.Ad</h2>
+                <p class="product-description">@urun.Aciklama</p>
+                <p class="product-price">@urun.Fiyat.ToString("N0") TL</p>
+
+                <div class="text-end">
+                    <button type="button" class="btn btn-warning btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#guncelleModal-@urun.Id">
+                        Güncelle
+                    </button>
+                    <button type="button" class="btn btn-danger btn-sm"
+                            data-bs-toggle="modal"
+                            data-bs-target="#silModal-@urun.Id">
+                        Sil
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <partial name="_UrunGuncelleModal" model="urun" />
+
+        <!-- Silme onay modalı -->
+        <div class="modal fade" id="silModal-@urun.Id" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5">Ürün Sil</h1>
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        @urun.Ad adlı ürünü silmek istediğinize emin misiniz?
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Vazgeç
+                        </button>
+
+                        <form asp-controller="Urunler" asp-action="Sil" method="post">
+                            <input type="hidden" name="id" value="@urun.Id" />
+
+                            <button type="submit" class="btn btn-danger">
+                                Sil
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<p id="product-search-empty" class="mb-0" role="status"></p>

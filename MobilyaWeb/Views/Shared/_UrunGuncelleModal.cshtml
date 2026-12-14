@@ -1,0 +1,43 @@
+@model Urunler
+
+<div class="modal fade" id="guncelleModal-@Model.Id" tabindex="-1"
+     aria-labelledby="guncelleBaslik-@Model.Id" aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content text-dark" asp-controller="Urunler" asp-action="Guncelle" method="post">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5 text-dark" id="guncelleBaslik-@Model.Id">Ürün Güncelle</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <div class="mb-2">
+                    <label for="guncelleAd-@Model.Id" class="form-label">Ürün Adı</label>
+                    <input id="guncelleAd-@Model.Id" name="ad" class="form-control" value="@Model.Ad" required />
+                </div>
+                <div class="mb-2">
+                    <label for="guncelleAciklama-@Model.Id" class="form-label">Açıklama</label>
+                    <textarea id="guncelleAciklama-@Model.Id" name="aciklama" class="form-control" rows="2">@Model.Aciklama</textarea>
+                </div>
+                <div class="mb-2">
+                    <label for="guncelleResimAdi-@Model.Id" class="form-label">Resim Adı</label>
+                    <input id="guncelleResimAdi-@Model.Id" name="resimAdi" class="form-control" value="@Model.ResimAdi" />
+                </div>
+                <div class="mb-2">
+                    <label for="guncelleFiyat-@Model.Id" class="form-label">Fiyat</label>
+                    <input id="guncelleFiyat-@Model.Id" name="fiyat" type="number" class="form-control" value="@Model.Fiyat" required />
+                </div>
+                <div>
+                    <label for="guncelleStok-@Model.Id" class="form-label">Stok</label>
+                    <input id="guncelleStok-@Model.Id" name="stok" type="number" class="form-control" value="@Model.Stok" required />
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Vazgeç</button>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
